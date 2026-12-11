@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { FullBleedMedia } from "@/components/OptimizedMedia";
 
 const COMPACT_SERIES_LIVE_URL = "https://compact-series-web-eta.vercel.app/" as const;
 const BUBBLE_OFFSET_X = 18;
@@ -42,13 +43,7 @@ export function WaterlooCompactSeriesLiveLink({ imageSrc, imageAlt }: Props) {
         onMouseLeave={onMouseLeave}
         aria-label="Open the Compact Series live website in a new tab"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          alt={imageAlt}
-          src={imageSrc}
-          className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
-          draggable={false}
-        />
+        <FullBleedMedia src={imageSrc} alt={imageAlt} />
       </a>
       {bubble.show ? (
         <span

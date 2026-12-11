@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LazyVideo } from "@/components/LazyVideo";
 
 export type MediaStackItem = {
   src: string;
@@ -49,7 +50,7 @@ function MediaStackMedia({
 }) {
   if (isVideoSrc(item.src)) {
     return (
-      <video
+      <LazyVideo
         src={item.src}
         className={className}
         autoPlay
@@ -57,12 +58,13 @@ function MediaStackMedia({
         loop
         playsInline
         preload="metadata"
+        rootMargin="320px"
         aria-label={item.alt}
       />
     );
   }
 
-  if (useNextImage) {
+  if (useNextImage || !/\.gif$/i.test(item.src)) {
     return (
       <Image
         src={item.src}
@@ -70,18 +72,20 @@ function MediaStackMedia({
         width={1600}
         height={1200}
         className={className}
-        sizes={sizes}
+        sizes={sizes ?? "(min-width: 1024px) calc(100vw - 276px), 100vw"}
+        quality={90}
       />
     );
   }
 
   return (
-    /* eslint-disable-next-line @next/next/no-img-element -- keep natural aspect so mockups are never cropped */
+    /* eslint-disable-next-line @next/next/no-img-element -- animated GIFs */
     <img
       src={item.src}
       alt={item.alt}
       className={className}
       loading={item.src.endsWith("video.gif") ? "eager" : "lazy"}
+      decoding="async"
     />
   );
 }

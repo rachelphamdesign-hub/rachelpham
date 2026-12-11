@@ -139,7 +139,7 @@ export function WaterlooBiofilterReelsCarousel() {
                     loop
                     playsInline
                     autoPlay
-                    preload="auto"
+                    preload="metadata"
                   />
                 ) : (
                   /* eslint-disable-next-line @next/next/no-img-element */
@@ -147,6 +147,7 @@ export function WaterlooBiofilterReelsCarousel() {
                     src={reel.poster}
                     alt=""
                     decoding="async"
+                    loading="lazy"
                     draggable={false}
                     className="pointer-events-none h-full w-full object-cover"
                   />

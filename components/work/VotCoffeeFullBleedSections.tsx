@@ -1,3 +1,4 @@
+import { FullBleedMedia } from "@/components/OptimizedMedia";
 import { VOT_COFFEE_BOX_BAG_MOCKUP, VOT_COFFEE_FULL_BLEEDS } from "@/lib/votCoffeeMedia";
 
 /** Full-bleed across the main content column (not under the fixed sidebar). */
@@ -18,12 +19,10 @@ function FullBleedStrip({
       data-figma-node={node}
       className={`${fullBleed} overflow-x-clip bg-[var(--bg-surface)]`}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        alt={alt}
+      <FullBleedMedia
         src={src}
+        alt={alt}
         className="pointer-events-none block h-auto w-full max-w-none select-none object-contain"
-        draggable={false}
       />
     </section>
   );

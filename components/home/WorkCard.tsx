@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { clsx } from "clsx";
 import type { WorkItem } from "@/components/home/workItems";
+import { LazyVideo } from "@/components/LazyVideo";
 
 export function WorkCard({
   item,
@@ -98,8 +99,9 @@ export function WorkCard({
             </>
           )
         ) : item.mediaType === "video" ? (
-          <video
+          <LazyVideo
             src={item.media}
+            poster={item.cover}
             className={clsx(
               "absolute",
               item.fit === "contain"
@@ -111,6 +113,7 @@ export function WorkCard({
             loop
             playsInline
             preload="metadata"
+            rootMargin="200px"
             aria-label={`${item.title} preview`}
           />
         ) : item.fit === "contain" ? (

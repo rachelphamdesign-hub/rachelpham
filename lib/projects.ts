@@ -97,7 +97,7 @@ export const projects: ProjectMeta[] = [
           "Building visual designs for activities focused on applied research readiness.",
         mediaStack: [
           {
-            src: "/media/ar101/video.gif",
+            src: "/media/ar101/video.mp4",
             alt: "Applied Research 101 on robot display — watch video and open activity",
           },
           {

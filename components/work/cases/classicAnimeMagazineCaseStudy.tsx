@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ProjectMeta } from "@/lib/projects";
+import { FullBleedMedia } from "@/components/OptimizedMedia";
 import { WorkBackToWork } from "@/components/work/cases/workBackToWork";
 
 const BASE = "/media/classic-anime-magazine";
@@ -16,7 +17,7 @@ const FULL_BLEEDS = [
     alt: `Classic Anime Magazine — pages ${pair.replace("-", "–")}`,
   })),
   {
-    src: `${BASE}/motion.gif`,
+    src: `${BASE}/motion.mp4`,
     alt: "Classic Anime Magazine motion graphic",
   },
   {
@@ -94,26 +95,7 @@ export default function ClassicAnimeMagazineCaseStudy({ project }: { project: Pr
       <div className="flex w-full flex-col gap-0 overflow-x-clip pb-24 sm:pb-28 lg:pb-32">
         {FULL_BLEEDS.map((item) => (
           <div key={item.src} className={`${fullBleed} overflow-x-clip bg-[var(--bg-surface)] leading-none`}>
-            {"video" in item && item.video ? (
-              <video
-                src={item.src}
-                className="pointer-events-none block h-auto w-full max-w-none select-none"
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-label={item.alt}
-              />
-            ) : (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={item.src}
-                alt={item.alt}
-                decoding="async"
-                className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
-                draggable={false}
-              />
-            )}
+            <FullBleedMedia src={item.src} alt={item.alt} />
           </div>
         ))}
       </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ProjectMeta } from "@/lib/projects";
+import { FullBleedMedia } from "@/components/OptimizedMedia";
 import { WorkBackToWork } from "@/components/work/cases/workBackToWork";
 import { WaterlooBiofilterReelsCarousel } from "@/components/work/WaterlooBiofilterReelsCarousel";
 import { WaterlooCompactSeriesLiveLink } from "@/components/work/WaterlooCompactSeriesLiveLink";
@@ -27,7 +28,7 @@ const FULL_BLEEDS = [
     alt: "Waterloo Biofilter — six wastewater treatment systems comparison in a residential landscape",
   },
   {
-    src: `${BASE}/systems/02-wastewater-flow.gif`,
+    src: `${BASE}/systems/02-wastewater-flow.mp4`,
     alt: "Waterloo Biofilter wastewater flow diagrams across Compact Series, Biofilter, Shed, Flat Bed, and HDPE systems",
   },
   {
@@ -103,11 +104,11 @@ const FULL_BLEEDS = [
     alt: "Compact Series residential install — green access lids integrated into a landscaped lawn",
   },
   {
-    src: `${BASE}/compact-series/website-design.gif`,
+    src: `${BASE}/compact-series/website-design.mp4`,
     alt: "Website Design — Compact Series desktop mockup on iMac",
   },
   {
-    src: `${BASE}/compact-series/website-screens.gif`,
+    src: `${BASE}/compact-series/website-screens.mp4`,
     alt: "Compact Series website screens — hero, features, and exploded system view",
   },
   {
@@ -115,7 +116,7 @@ const FULL_BLEEDS = [
     alt: "Compact Series print brochure panels — product overview, cottage country, and customer care",
   },
   {
-    src: `${BASE}/compact-series/mobile.gif`,
+    src: `${BASE}/compact-series/mobile.mp4`,
     alt: "Compact Series mobile website mockups — explore and features screens",
   },
 ] as const;
@@ -189,27 +190,10 @@ export default function WaterlooBiofilterCaseStudy({ project }: { project: Proje
         {FULL_BLEEDS.map((item) => (
           <div key={item.src}>
             <div className={`${fullBleed} overflow-x-clip bg-[var(--bg-surface)] leading-none`}>
-              {item.src === `${BASE}/compact-series/website-design.gif` ? (
+              {item.src === `${BASE}/compact-series/website-design.mp4` ? (
                 <WaterlooCompactSeriesLiveLink imageSrc={item.src} imageAlt={item.alt} />
-              ) : "video" in item && item.video ? (
-                <video
-                  src={item.src}
-                  className="pointer-events-none block h-auto w-full max-w-none select-none"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  aria-label={item.alt}
-                />
               ) : (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  decoding="async"
-                  className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
-                  draggable={false}
-                />
+                <FullBleedMedia src={item.src} alt={item.alt} />
               )}
             </div>
             {item.src === `${BASE}/instagram-stories.jpg` ? (
@@ -234,35 +218,23 @@ export default function WaterlooBiofilterCaseStudy({ project }: { project: Proje
         </div>
 
         <div className={`${fullBleed} overflow-x-clip bg-[var(--bg-surface)] leading-none`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <FullBleedMedia
             src={`${BASE}/best-practices-guidelines.jpg`}
             alt="Waterloo Biofilter septic system best practices and homeowner guidelines — plants, waste disposal, and maintenance checklists"
-            decoding="async"
-            className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
-            draggable={false}
           />
         </div>
 
         <div className={`${fullBleed} overflow-x-clip bg-[var(--bg-surface)] leading-none`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <FullBleedMedia
             src={`${BASE}/business-card.jpg`}
             alt="Waterloo Biofilter Service & Support card mockup"
-            decoding="async"
-            className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
-            draggable={false}
           />
         </div>
 
         <div className={`${fullBleed} overflow-x-clip bg-[var(--bg-surface)] leading-none`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <FullBleedMedia
             src={`${BASE}/brand-09.png`}
             alt="Waterloo Biofilter presentation deck overview — residential systems, comparisons, and thank you slide"
-            decoding="async"
-            className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
-            draggable={false}
           />
         </div>
       </div>

@@ -1,12 +1,14 @@
-/** Animated tote bags lineup. */
-const TOTE_BAGS_IMAGE_SRC = "/media/sweet-sunset/tote-bags.gif";
+import { FullBleedMedia } from "@/components/OptimizedMedia";
+
+/** Optimized tote bags lineup motion (MP4). */
+const TOTE_BAGS_IMAGE_SRC = "/media/sweet-sunset/tote-bags.mp4";
 
 /** Full-bleed across the main content column (not under the fixed sidebar). */
 const fullBleed =
   "relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 lg:w-[calc(100vw-276px)] lg:max-w-[calc(100vw-276px)]";
 
 /**
- * Full-bleed tote bags GIF — edge to edge, no side padding.
+ * Full-bleed tote bags motion — edge to edge, no side padding.
  */
 export function SweetSunsetToteBagsSection() {
   return (
@@ -14,12 +16,9 @@ export function SweetSunsetToteBagsSection() {
       className={`${fullBleed} overflow-x-clip leading-none`}
       style={{ background: "#ffffff" }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF */}
-      <img
-        alt="Sweet Sunset canvas tote bags with mascot and Good Food Makes Good Mood graphics"
+      <FullBleedMedia
         src={TOTE_BAGS_IMAGE_SRC}
-        className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
-        draggable={false}
+        alt="Sweet Sunset canvas tote bags with mascot and Good Food Makes Good Mood graphics"
       />
     </section>
   );

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ProjectMeta } from "@/lib/projects";
+import { FullBleedMedia } from "@/components/OptimizedMedia";
 import { WorkBackToWork } from "@/components/work/cases/workBackToWork";
 
 const BASE = "/media/chh-annual-report";
@@ -56,7 +57,7 @@ const FULL_BLEEDS = [
     alt: "CHH Annual Report 2024 — Instagram carousel social campaign",
   },
   {
-    src: `${BASE}/presentation.gif`,
+    src: `${BASE}/presentation.mp4`,
     alt: "CHH Annual Report 2024 — interactive digital report scroll preview",
   },
 ] as const;
@@ -130,14 +131,7 @@ export default function ChhAnnualReportCaseStudy({ project }: { project: Project
       <div className="flex w-full flex-col gap-0 overflow-x-clip pb-24 sm:pb-28 lg:pb-32">
         {FULL_BLEEDS.map(({ src, alt }) => (
           <div key={src} className={`${fullBleed} overflow-x-clip bg-[var(--bg-surface)] leading-none`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={src}
-              alt={alt}
-              decoding="async"
-              className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
-              draggable={false}
-            />
+            <FullBleedMedia src={src} alt={alt} />
           </div>
         ))}
       </div>

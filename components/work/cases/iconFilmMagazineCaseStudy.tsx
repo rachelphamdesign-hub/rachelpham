@@ -1,9 +1,10 @@
 import type { ProjectMeta } from "@/lib/projects";
+import { ContainMedia, FullBleedMedia } from "@/components/OptimizedMedia";
 import { WorkBackToWork } from "@/components/work/cases/workBackToWork";
 
 const BASE = "/media/icon-film-magazine";
 
-const COVER = `${BASE}/cover.gif`;
+const COVER = `${BASE}/cover.mp4`;
 
 const FULL_BLEEDS = [
   {
@@ -15,7 +16,7 @@ const FULL_BLEEDS = [
     alt: `ICON Film Magazine — pages ${pair.replace("-", "–")}`,
   })),
   {
-    src: `${BASE}/mockups/3-4.gif`,
+    src: `${BASE}/mockups/3-4.mp4`,
     alt: "ICON Film Magazine — contents mockup motion",
   },
 ] as const;
@@ -29,14 +30,12 @@ export default function IconFilmMagazineCaseStudy({ project }: { project: Projec
     <>
       <section className="overflow-x-clip bg-[var(--bg-surface)] pt-16 lg:pt-0">
         <div className="relative w-full overflow-hidden bg-[#111111]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <ContainMedia
             src={COVER}
             alt={`${project.title} — foil cover motion mockup`}
             width={1920}
             height={1080}
-            className="block h-auto w-full object-contain object-center"
-            decoding="async"
+            priority
           />
         </div>
 
@@ -89,14 +88,7 @@ export default function IconFilmMagazineCaseStudy({ project }: { project: Projec
       <div className="flex w-full flex-col gap-0 overflow-x-clip pb-24 sm:pb-28 lg:pb-32">
         {FULL_BLEEDS.map((item) => (
           <div key={item.src} className={`${fullBleed} overflow-x-clip bg-[var(--bg-surface)] leading-none`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={item.src}
-              alt={item.alt}
-              decoding="async"
-              className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
-              draggable={false}
-            />
+            <FullBleedMedia src={item.src} alt={item.alt} width={2200} height={1500} />
           </div>
         ))}
       </div>
