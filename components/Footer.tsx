@@ -3,7 +3,7 @@ import Link from "next/link";
 const navLinks = ["Work", "About", "Play", "Contact"];
 const socialLinks = [
   { label: "Dribbble", href: "https://dribbble.com/rachelphamdesign" },
-  { label: "Behance", href: "https://www.behance.net/nhipham96" },
+  { label: "Behance", href: "https://www.behance.net/rachelpham14" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/nhiphamdesign/" },
   { label: "GitHub", href: "https://github.com/rachelphamdesign-hub" },
 ];
@@ -56,7 +56,7 @@ export function Footer({ hideTopBorder }: FooterProps = {}) {
                   <Link
                     href={
                       item === "Work"
-                        ? "/#work"
+                        ? "/"
                         : `/${item.toLowerCase()}`
                     }
                     className="text-[13px] leading-[19.5px] transition-opacity hover:opacity-70"
@@ -95,14 +95,14 @@ export function Footer({ hideTopBorder }: FooterProps = {}) {
           </div>
 
           {/* Contact */}
-          <div className="flex flex-col gap-6">
+          <div className="min-w-0 flex flex-col gap-6">
             <p
               className="font-bold text-[11px] tracking-[1.1px] uppercase"
               style={{ color: "var(--text-primary)" }}
             >
               Contact
             </p>
-            <ul className="flex flex-col gap-3">
+            <ul className="min-w-0 flex flex-col gap-3">
               <li>
                 <span
                   className="text-[13px] leading-[19.5px]"
@@ -111,10 +111,10 @@ export function Footer({ hideTopBorder }: FooterProps = {}) {
                   Email
                 </span>
               </li>
-              <li>
+              <li className="min-w-0">
                 <a
                   href="mailto:rachelphamdesign@gmail.com"
-                  className="text-[13px] leading-[19.5px] underline transition-opacity hover:opacity-70"
+                  className="break-all text-[13px] leading-[19.5px] underline transition-opacity hover:opacity-70"
                   style={{ color: "var(--text-tertiary)" }}
                 >
                   rachelphamdesign@gmail.com

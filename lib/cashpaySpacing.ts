@@ -12,3 +12,9 @@ export const cashpayBlockGap = "gap-8 lg:gap-10";
 export const cashpayBlockGapL = "gap-10 lg:gap-12";
 /** Title → body / intro paragraph */
 export const cashpayTitleToBody = "mt-8 sm:mt-10";
+/**
+ * Full-bleed across the main content column (not under the fixed sidebar).
+ * Prefer this over raw `w-screen` so the page does not grow horizontal scroll.
+ */
+export const cashpayFullBleed =
+  "relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 lg:w-[calc(100vw-276px)] lg:max-w-[calc(100vw-276px)]";

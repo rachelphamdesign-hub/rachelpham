@@ -20,6 +20,11 @@ type PlayCard = {
 const PLAY_HEADER_SHELL = "mx-auto w-full max-w-[1160px] px-6";
 
 const playItems: PlayCard[] = [
+    {
+        nodeId: "playground-learning-2gether",
+        title: "Learning 2Gether",
+        video: "/media/image/playground/Scene%20copy.mp4",
+    },
     { nodeId: "playground-1", title: "", image: "/media/image/playground/4-3.gif" },
     { nodeId: "playground-2", title: "", image: "/media/image/playground/download.gif" },
     { nodeId: "playground-3", title: "", video: "/media/image/playground/Hello.mp4" },
@@ -27,10 +32,7 @@ const playItems: PlayCard[] = [
     { nodeId: "playground-6", title: "", image: "/media/image/playground/Poster%20Mockup%20%283%29.jpg" },
     { nodeId: "playground-7", title: "", image: "/media/image/playground/Scene.gif" },
     { nodeId: "playground-8", title: "", video: "/media/image/playground/Scene.mp4" },
-    { nodeId: "playground-9", title: "", image: "/media/image/playground/Untitled%20design%20copy%202.gif" },
-    { nodeId: "playground-10", title: "", image: "/media/image/playground/Untitled%20design%20copy%203.gif" },
     { nodeId: "playground-11", title: "", image: "/media/image/playground/Untitled%20design%20copy%204.gif" },
-    { nodeId: "playground-12", title: "", image: "/media/image/playground/Untitled%20design%20copy%205.gif" },
     { nodeId: "playground-13", title: "", image: "/media/image/playground/Untitled%20design%20copy.gif" },
     { nodeId: "playground-14", title: "", image: "/media/image/playground/Untitled%20design.gif" },
     {
@@ -78,7 +80,6 @@ const playItems: PlayCard[] = [
         title: "",
         image: "/media/image/playground/z3768112632770_b31a2486347710edd448725a47df8584.jpg",
     },
-    { nodeId: "playground-24", title: "", image: "/media/image/playground/Untitled%20design%20copy%206.gif" },
     { nodeId: "playground-25", title: "", image: "/media/image/playground/Untitled%20design%20copy%207.gif" },
     { nodeId: "playground-26", title: "", image: "/media/image/playground/Untitled%20design%20copy%208.gif" },
 ];
@@ -244,24 +245,11 @@ export default function PlayPage() {
             >
                 <section className={`${PLAY_HEADER_SHELL} shrink-0 pb-4 pt-2 text-center sm:pb-6`}>
                     <ScrollReveal>
-                        <div className="pb-4 sm:pb-5">
-                            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-nav)] bg-[var(--pill-badge-bg)] px-[17px] py-[7px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] dark:border-white/10 dark:shadow-[0px_1px_2px_rgba(0,0,0,0.35)]">
-                                <span
-                                    className="size-2 rounded-full bg-[var(--accent-action)]"
-                                    aria-hidden
-                                />
-                                <span className="text-[12px] font-bold uppercase tracking-[1.2px] text-[var(--text-primary)]">
-                                    Creative Fun 2026
-                                </span>
-                            </div>
-                        </div>
-                    </ScrollReveal>
-                    <ScrollReveal delay={0.1}>
                         <h1 className="mb-3 text-[44px] font-bold tracking-[-1.4px] text-[var(--text-primary)] sm:mb-4 sm:text-[56px] sm:tracking-[-1.92px] lg:text-[64px]">
                             Playground
                         </h1>
                     </ScrollReveal>
-                    <ScrollReveal delay={0.2}>
+                    <ScrollReveal delay={0.1}>
                         <p className="mx-auto max-w-[564px] text-[16px] leading-[1.6] tracking-[-0.45px] text-[var(--text-secondary)] sm:text-[18px] sm:leading-[29.25px] sm:tracking-[-0.54px]">
                             Side projects that let me experiment, play, and explore new ideas.
                         </p>

@@ -44,7 +44,7 @@ export default function RootLayout({
           enableSystem={false}
           storageKey="rp-theme"
         >
-          {children}
+          <div className="min-h-screen overflow-x-clip lg:pl-[276px]">{children}</div>
         </ThemeProvider>
       </body>
     </html>

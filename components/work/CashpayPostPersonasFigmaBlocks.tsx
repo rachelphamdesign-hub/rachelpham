@@ -8,7 +8,7 @@ const imgIaDiagram = "/media/image/cashpay%20image/Screenshot%202024-06-20%20173
 function TableHeaderCell({ children, align = "left" }: { children: React.ReactNode; align?: "left" | "center" }) {
   return (
     <div
-      className={`min-w-[140px] shrink-0 flex-1 border-b p-6 sm:min-w-[160px] lg:min-w-[180px] ${
+      className={`min-w-0 flex-1 border-b px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6 ${
         align === "center" ? "text-center" : "text-left"
       }`}
       style={{
@@ -16,7 +16,7 @@ function TableHeaderCell({ children, align = "left" }: { children: React.ReactNo
         background: "var(--table-header-bg)",
       }}
     >
-      <div className="text-[10px] font-normal uppercase leading-none tracking-[1px] text-[var(--text-secondary)]">
+      <div className="text-[9px] font-normal uppercase leading-none tracking-[1px] text-[var(--text-secondary)] sm:text-[10px]">
         {children}
       </div>
     </div>
@@ -26,11 +26,11 @@ function TableHeaderCell({ children, align = "left" }: { children: React.ReactNo
 function DimCell({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div
-      className="min-w-[140px] shrink-0 flex-1 border-t p-6 sm:min-w-[160px] lg:min-w-[180px]"
+      className="min-w-0 flex-1 border-t px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6"
       style={{ borderColor: "var(--border-default)" }}
     >
-      <p className="text-[13px] font-normal leading-normal text-[var(--text-primary)]">{title}</p>
-      <p className="mt-1 text-[11px] font-normal leading-normal text-[var(--text-secondary)]">{subtitle}</p>
+      <p className="text-[12px] font-normal leading-normal text-[var(--text-primary)] sm:text-[13px]">{title}</p>
+      <p className="mt-1 text-[10px] font-normal leading-normal text-[var(--text-secondary)] sm:text-[11px]">{subtitle}</p>
     </div>
   );
 }
@@ -39,11 +39,11 @@ function TextCell({ lines }: { lines: [string, string] | string }) {
   const arr = typeof lines === "string" ? [lines] : lines;
   return (
     <div
-      className="flex min-w-[140px] shrink-0 flex-1 flex-col items-center justify-center border-t px-6 py-6 text-center sm:min-w-[160px] lg:min-w-[180px]"
+      className="flex min-w-0 flex-1 flex-col items-center justify-center border-t px-3 py-4 text-center sm:px-4 sm:py-5 lg:px-6 lg:py-6"
       style={{ borderColor: "var(--border-default)" }}
     >
       {arr.map((line, i) => (
-        <p key={i} className="text-[12px] leading-[16.5px] text-[var(--text-body-muted)]">
+        <p key={i} className="text-[11px] leading-[15px] text-[var(--text-body-muted)] sm:text-[12px] sm:leading-[16.5px]">
           {line}
         </p>
       ))}
@@ -54,13 +54,13 @@ function TextCell({ lines }: { lines: [string, string] | string }) {
 function IconCell({ src, w, h, label }: { src: string; w: number; h: number; label: string }) {
   return (
     <div
-      className="flex min-w-[140px] shrink-0 flex-1 flex-col items-center justify-center gap-[3px] border-t px-6 py-6 sm:min-w-[160px] lg:min-w-[180px]"
+      className="flex min-w-0 flex-1 flex-col items-center justify-center gap-[3px] border-t px-3 py-4 sm:px-4 sm:py-5 lg:px-6 lg:py-6"
       style={{ borderColor: "var(--border-default)" }}
     >
       <div className="relative shrink-0" style={{ width: w, height: h }}>
         <Image src={src} alt="" fill sizes="32px" className="object-contain"/>
       </div>
-      <p className="text-center text-[11px] leading-[17.6px] text-[var(--text-secondary)]">{label}</p>
+      <p className="text-center text-[10px] leading-[16px] text-[var(--text-secondary)] sm:text-[11px] sm:leading-[17.6px]">{label}</p>
     </div>
   );
 }
@@ -68,10 +68,10 @@ function IconCell({ src, w, h, label }: { src: string; w: number; h: number; lab
 function ItalicCell({ text }: { text: string }) {
   return (
     <div
-      className="flex min-w-[140px] shrink-0 flex-1 items-center justify-center border-t px-6 py-8 text-center sm:min-w-[160px] lg:min-w-[180px]"
+      className="flex min-w-0 flex-1 items-center justify-center border-t px-3 py-5 text-center sm:px-4 sm:py-6 lg:px-6 lg:py-8"
       style={{ borderColor: "var(--border-default)" }}
     >
-      <p className="text-[12px] italic leading-normal text-[var(--text-body-muted)]">{text}</p>
+      <p className="text-[11px] italic leading-normal text-[var(--text-body-muted)] sm:text-[12px]">{text}</p>
     </div>
   );
 }
@@ -93,14 +93,14 @@ export function CashpayPostPersonasFigmaBlocks() {
         </p>
 
         <div
-          className="overflow-x-auto rounded-[40px] border px-2 pt-6 sm:px-4"
+          className="overflow-hidden rounded-[40px] border px-1 pt-4 sm:px-2 sm:pt-6 lg:px-4"
           style={{
             borderColor: "var(--border-default)",
             background: "var(--bg-surface)",
             boxShadow: "var(--shadow-card-soft)",
           }}
         >
-          <div className="min-w-[720px]">
+          <div className="w-full">
             <div className="flex w-full">
               <TableHeaderCell>Dimension</TableHeaderCell>
               <TableHeaderCell align="center">YNAB</TableHeaderCell>

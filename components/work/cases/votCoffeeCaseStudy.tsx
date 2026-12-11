@@ -8,11 +8,9 @@ import { WorkBackToWork } from "@/components/work/cases/workBackToWork";
 export default function VotCoffeeCaseStudy({ project }: { project: ProjectMeta }) {
   return (
     <>
-      <section className="px-0 pb-10 pt-32 sm:pb-14">
-        <VotCoffeeRefinedHero project={project} />
-      </section>
+      <VotCoffeeRefinedHero project={project} />
       <VotCoffeeLeadStrip />
-      <VotCoffeeOverviewGoalSection overview={project.overview} />
+      <VotCoffeeOverviewGoalSection />
       <VotCoffeePackagingMockupSection />
       <VotCoffeeGalleryStrips />
       <WorkBackToWork variant="surface" />

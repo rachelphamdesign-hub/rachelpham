@@ -1,26 +1,26 @@
-/** Figma 495:2108 — Instagram profile + tiles collage */
-const SOCIAL_CAMPAIGN_SRC =
-  "/media/image/sweet%20sunset/Frame%2053.png";
+/** Animated Instagram profile + tiles collage. */
+const SOCIAL_CAMPAIGN_SRC = "/media/sweet-sunset/social-campaign.gif";
+
+/** Full-bleed across the main content column (not under the fixed sidebar). */
+const fullBleed =
+  "relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 lg:w-[calc(100vw-276px)] lg:max-w-[calc(100vw-276px)]";
 
 /**
- * Figma 495:2108 — Instagram profile + tile grid. Intrinsic aspect ratio (no cover crop / no stretch).
+ * Full-bleed social campaign GIF — edge to edge, no side padding.
  */
 export function SweetSunsetSocialCampaignSection() {
   return (
     <section
-      className="relative left-1/2 right-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden border-y border-[var(--border-default)]"
+      className={`${fullBleed} overflow-x-clip leading-none`}
       style={{ background: "#FEF9EF" }}
     >
-      <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-[75px] leading-none">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          alt="Sweet Sunset Instagram profile mockup and social media post tiles"
-          src={SOCIAL_CAMPAIGN_SRC}
-          className="pointer-events-none mx-auto block h-auto w-full max-w-full select-none object-contain"
-          draggable={false}
-          decoding="async"
-        />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF */}
+      <img
+        alt="Sweet Sunset Instagram profile mockup and social media post tiles"
+        src={SOCIAL_CAMPAIGN_SRC}
+        className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
+        draggable={false}
+      />
     </section>
   );
 }

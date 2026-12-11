@@ -11,7 +11,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 type BeyondPhoto = {
   src: string;
   label: string;
-  sublabel: string;
 };
 
 /** Local assets under `public/media/about image/` (spaces URL-encoded). */
@@ -21,27 +20,22 @@ const photos: BeyondPhoto[] = [
   {
     src: `${ABOUT_IMAGE_DIR}/Mountain%20Walks.png`,
     label: "Mountain Walks",
-    sublabel: "Garibaldi Lake — where I enjoy quiet moments and nature.",
   },
   {
     src: `${ABOUT_IMAGE_DIR}/global%20explore.png`,
     label: "Global Explore",
-    sublabel: "Kyoto — exploring culture, details, and everyday beauty.",
   },
   {
     src: `${ABOUT_IMAGE_DIR}/Snow%20Time.png`,
     label: "Snow Time",
-    sublabel: "Chicopee — a place I go to reset and stay active.",
   },
   {
     src: `${ABOUT_IMAGE_DIR}/Matcha%20lover.png`,
     label: "Matcha Lover",
-    sublabel: "Handmade matcha — I enjoy the calm, mindful process.",
   },
   {
     src: `${ABOUT_IMAGE_DIR}/Handmade%20Crafts.png`,
     label: "Handmade Crafts",
-    sublabel: "Making keychains — small creations that bring me joy.",
   },
 ];
 
@@ -133,7 +127,7 @@ export function AboutBeyondTheScreenSection() {
           Swipe for more →
         </div>
       </div>
-      <div className="mx-auto mb-10 flex w-full max-w-[1240px] flex-col gap-3 px-6 sm:mb-12">
+      <div className="mx-auto mb-10 flex w-full max-w-[1120px] flex-col gap-3 px-8 sm:mb-12 sm:px-12 lg:px-16 xl:px-20">
         <span
           className="text-[12px] font-bold uppercase leading-[18px] tracking-[1.2px]"
           style={{ color: "var(--text-muted)" }}
@@ -182,9 +176,6 @@ export function AboutBeyondTheScreenSection() {
               <div className="absolute inset-x-0 px-8 pb-9 pt-0" style={{ bottom: 0 }}>
                 <p className="text-[12px] font-bold uppercase leading-4 tracking-[1.2px] text-white">
                   {photo.label}
-                </p>
-                <p className="mt-2 text-[14px] leading-[21px] text-white/80">
-                  {photo.sublabel}
                 </p>
               </div>
             </article>

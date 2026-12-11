@@ -1,30 +1,23 @@
-/** Figma 495:1987 — circular logo pattern + large sticker mockup */
-const LOGO_PATTERN_SRC =
-  "/media/image/sweet%20sunset/Container%20copy.png";
+/** Circular logo pattern + sticker — transparent margins trimmed. */
+const LOGO_PATTERN_SRC = "/media/sweet-sunset/logo-pattern.jpg";
+
+/** Full-bleed across the main content column (not under the fixed sidebar). */
+const fullBleed =
+  "relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 lg:w-[calc(100vw-276px)] lg:max-w-[calc(100vw-276px)]";
 
 /**
- * Figma 495:1987 — full-bleed brand art (same crop recipe as 495:1974).
+ * Full-bleed brand art — edge to edge, no letterboxing.
  */
 export function SweetSunsetLogoPatternSection() {
   return (
-    <section
-      className="relative left-1/2 right-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden border-y border-[var(--border-default)] bg-white"
-    >
-      <div className="relative mx-auto w-full overflow-hidden" style={{ height: "clamp(340px, 52vw, 760px)" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          alt="Sweet Sunset circular logo pattern and large sticker mockup"
-          src={LOGO_PATTERN_SRC}
-          className="pointer-events-none absolute left-0 top-0 max-w-none select-none"
-          style={{
-            height: "112.23%",
-            width: "112.83%",
-            left: "-6.41%",
-            top: 0,
-          }}
-          draggable={false}
-        />
-      </div>
+    <section className={`${fullBleed} overflow-x-clip bg-[#fff8ec] leading-none`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        alt="Sweet Sunset circular logo pattern and large sticker mockup"
+        src={LOGO_PATTERN_SRC}
+        className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
+        draggable={false}
+      />
     </section>
   );
 }

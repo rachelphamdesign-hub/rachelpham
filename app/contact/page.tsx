@@ -21,7 +21,7 @@ const socialLinks = [
   {
     platform: "Behance",
     handle: "nhipham96",
-    href: "https://www.behance.net/nhipham96",
+    href: "https://www.behance.net/rachelpham14",
   },
 ];
 

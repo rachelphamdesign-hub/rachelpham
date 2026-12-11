@@ -211,7 +211,7 @@ export function FeaturedProject({
     );
   }
 
-  /** Research Infosource — light hero graphic, full-bleed contain, copy at bottom. */
+  /** Research Infosource — venue screen mockup, full-bleed cover, copy at bottom. */
   if (layout === "rankingImage") {
     const rankingCardShell =
       "group relative block min-h-0 min-w-0 overflow-hidden rounded-[16px] border shadow-[var(--shadow-hero-media)] transition-[box-shadow] duration-300 hover:shadow-[0_24px_56px_-8px_rgba(0,0,0,0.14),0_12px_32px_-6px_rgba(0,0,0,0.1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-action)]";
@@ -222,20 +222,20 @@ export function FeaturedProject({
         {...ch}
         className={`${rankingCardShell} ${gridSizing}`}
         style={{
-          background: "#e9e9e9",
+          background: "#1a1a1a",
           borderColor: "rgba(0, 0, 0, 0.08)",
         }}
       >
         <RevealMedia className="pointer-events-none absolute inset-0">
           <Image
             src={mediaSrc}
-            alt={`${title} — Mohawk IDEAWORKS #1 applied research colleges graphic`}
+            alt={`${title} — Mohawk IDEAWORKS #1 venue screen mockup`}
             fill
-            className="object-contain object-center"
+            className="object-cover object-center"
             sizes="(min-width: 1024px) 720px, 100vw"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-[rgba(0,0,0,0.82)]"
+            className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-[rgba(0,0,0,0.82)]"
             aria-hidden
           />
         </RevealMedia>

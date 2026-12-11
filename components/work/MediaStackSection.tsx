@@ -3,6 +3,8 @@ import Image from "next/image";
 export type MediaStackItem = {
   src: string;
   alt: string;
+  /** Items sharing the same row id render side-by-side. */
+  row?: string;
 };
 
 type MediaStackSectionProps = {
@@ -16,6 +18,73 @@ type MediaStackSectionProps = {
 
 const headingBaseClass =
   "mb-4 text-[30px] font-semibold leading-tight tracking-[-0.025em] sm:text-[34px] lg:text-[36px]";
+
+function isVideoSrc(src: string) {
+  return /\.(mp4|webm|mov)$/i.test(src);
+}
+
+function chunkByRow(items: MediaStackItem[]): MediaStackItem[][] {
+  const chunks: MediaStackItem[][] = [];
+  for (const item of items) {
+    const prev = chunks[chunks.length - 1];
+    if (item.row && prev?.[0]?.row === item.row) {
+      prev.push(item);
+    } else {
+      chunks.push([item]);
+    }
+  }
+  return chunks;
+}
+
+function MediaStackMedia({
+  item,
+  className,
+  sizes,
+  useNextImage,
+}: {
+  item: MediaStackItem;
+  className: string;
+  sizes?: string;
+  useNextImage?: boolean;
+}) {
+  if (isVideoSrc(item.src)) {
+    return (
+      <video
+        src={item.src}
+        className={className}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={item.alt}
+      />
+    );
+  }
+
+  if (useNextImage) {
+    return (
+      <Image
+        src={item.src}
+        alt={item.alt}
+        width={1600}
+        height={1200}
+        className={className}
+        sizes={sizes}
+      />
+    );
+  }
+
+  return (
+    /* eslint-disable-next-line @next/next/no-img-element -- keep natural aspect so mockups are never cropped */
+    <img
+      src={item.src}
+      alt={item.alt}
+      className={className}
+      loading={item.src.endsWith("video.gif") ? "eager" : "lazy"}
+    />
+  );
+}
 
 function MediaStackHeading({
   heading,
@@ -52,6 +121,8 @@ function MediaStackHeading({
 
 /** Vertical stack of case study images; optional full-bleed layout without boxed containers. */
 export function MediaStackSection({ heading, subheading, items, headingLink, fullBleed }: MediaStackSectionProps) {
+  const chunks = chunkByRow(items);
+
   if (fullBleed) {
     return (
       <div className="flex w-full flex-col">
@@ -68,23 +139,31 @@ export function MediaStackSection({ heading, subheading, items, headingLink, ful
           </div>
         )}
 
-        <div className="flex w-full flex-col gap-0 overflow-x-clip">
-          {items.map((item) => (
-            <div
-              key={item.src}
-              className="relative left-1/2 right-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden bg-[var(--bg-surface)]"
-            >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                width={1920}
-                height={1200}
-                className="mx-auto block h-auto w-full object-contain object-center"
-                sizes="100vw"
-                priority={item.src.endsWith("video.gif")}
-              />
-            </div>
-          ))}
+        <div className="flex w-full flex-col gap-0 leading-[0]">
+          {chunks.map((chunk) =>
+            chunk.length > 1 ? (
+              <div
+                key={chunk.map((item) => item.src).join("|")}
+                className="grid w-full grid-cols-1 leading-[0] md:grid-cols-2"
+              >
+                {chunk.map((item) => (
+                  <div key={item.src} className="relative aspect-[4/3] w-full overflow-hidden leading-[0]">
+                    <MediaStackMedia
+                      item={item}
+                      className="absolute inset-0 block h-full w-full object-cover object-center"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div key={chunk[0].src} className="relative w-full overflow-hidden leading-[0]">
+                <MediaStackMedia
+                  item={chunk[0]}
+                  className="block h-auto w-full min-w-full max-w-none object-cover object-center align-top"
+                />
+              </div>
+            ),
+          )}
         </div>
       </div>
     );
@@ -100,21 +179,40 @@ export function MediaStackSection({ heading, subheading, items, headingLink, ful
       ) : null}
 
       <div className="flex w-full flex-col items-center gap-10 sm:gap-12 lg:gap-14">
-        {items.map((item) => (
-          <div
-            key={item.src}
-            className="relative w-full overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-sm sm:rounded-[28px]"
-          >
-            <Image
-              src={item.src}
-              alt={item.alt}
-              width={1600}
-              height={1200}
-              className="mx-auto block h-auto w-full max-w-full object-contain object-center"
-              sizes="(min-width: 1024px) 920px, 100vw"
-            />
-          </div>
-        ))}
+        {chunks.map((chunk) =>
+          chunk.length > 1 ? (
+            <div
+              key={chunk.map((item) => item.src).join("|")}
+              className="grid w-full grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2"
+            >
+              {chunk.map((item) => (
+                <div
+                  key={item.src}
+                  className="relative w-full overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-sm sm:rounded-[28px]"
+                >
+                  <MediaStackMedia
+                    item={item}
+                    useNextImage={!isVideoSrc(item.src)}
+                    className="mx-auto block h-auto w-full max-w-full object-contain object-center"
+                    sizes="(min-width: 1024px) 450px, 100vw"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div
+              key={chunk[0].src}
+              className="relative w-full overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-sm sm:rounded-[28px]"
+            >
+              <MediaStackMedia
+                item={chunk[0]}
+                useNextImage={!isVideoSrc(chunk[0].src)}
+                className="mx-auto block h-auto w-full max-w-full object-contain object-center"
+                sizes="(min-width: 1024px) 920px, 100vw"
+              />
+            </div>
+          ),
+        )}
       </div>
     </div>
   );

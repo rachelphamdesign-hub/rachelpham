@@ -1,6 +1,12 @@
 import Image from "next/image";
 import { CashpayPostPersonasFigmaBlocks } from "@/components/work/CashpayPostPersonasFigmaBlocks";
-import { cashpayBlockGap, cashpayBlockGapL, cashpayCardPad, cashpayInsetX } from "@/lib/cashpaySpacing";
+import {
+  cashpayBlockGap,
+  cashpayBlockGapL,
+  cashpayCardPad,
+  cashpayFullBleed,
+  cashpayInsetX,
+} from "@/lib/cashpaySpacing";
 
 const imgEmily = "/media/image/cashpay%20image/Elena-1.png";
 const imgDavid = "/media/image/cashpay%20image/Elena.png";
@@ -112,7 +118,7 @@ const frictionCardClass =
 export function CashpayUserPersonasSection() {
   return (
     <div
-      className="relative left-1/2 right-1/2 w-screen -translate-x-1/2 pb-2 pt-10 text-[var(--text-primary)] sm:pt-12 sm:pb-3 lg:pt-14 lg:pb-3"
+      className={`${cashpayFullBleed} overflow-x-clip pb-2 pt-10 text-[var(--text-primary)] sm:pb-3 sm:pt-12 lg:pb-3 lg:pt-14`}
       style={{ background: "var(--bg-page)" }}
     >
       <div className={`mx-auto flex w-full max-w-[980px] flex-col ${cashpayBlockGapL} ${cashpayInsetX}`}>

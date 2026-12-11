@@ -29,7 +29,7 @@ export interface ProjectSection {
   image?: string;
   images?: string[];
   /** Ordered images for a centered vertical stack (see MediaStackSection). */
-  mediaStack?: { src: string; alt: string }[];
+  mediaStack?: { src: string; alt: string; row?: string }[];
   /** Wrap this exact substring in the heading with a link (e.g. organization name). */
   headingLink?: { label: string; href: string };
   colors?: { hex: string; label?: string }[];
@@ -75,7 +75,7 @@ export const projects: ProjectMeta[] = [
     title: "Applied Research 101",
     subtitle: "Designing Visuals for AR 101 Courses for Students, Faculty & High School",
     label: "Project 2024",
-    heroImage: "/media/applied-research-101-hero-laptop.webp",
+    heroImage: "/media/applied-research-101-hero-cover.jpg",
     role: ["Human Interface Design", "Interaction Design"],
     team: "Centre for Emerging Research Initiatives (CERI)",
     timeline: "6 months",
@@ -87,7 +87,7 @@ export const projects: ProjectMeta[] = [
         type: "text",
         heading: "Experience & Impact",
         bodyHtml:
-          "I redesigned <a href=\"https://ideaworks.thinkific.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Applied Research 101</a> with <strong>visuals</strong> and <strong>interactive elements</strong> tailored to <strong>students, faculty,</strong> and <strong>high school learners</strong>. Using <strong>HTML, CSS,</strong> and <strong>H5P in Thinkific</strong>, I transformed the course into an <strong>engaging, easy-to-navigate learning experience</strong> that makes <strong>complex research concepts clear</strong> and <strong>approachable</strong>. I worked closely with the <a href=\"https://ideaworks.mohawkcollege.ca/research-centre/centre-for-emerging-research-initiatives-ceri/\" target=\"_blank\" rel=\"noopener noreferrer\">CERI team</a> to understand <strong>applied research</strong> and how they wanted the <strong>course delivered</strong>, ensuring the <strong>design aligned with their goals</strong>.<br/><br/>I made sure the course met <strong>AODA accessibility standards</strong> so everyone could <strong>participate fully</strong>. The redesign made <strong>learning easier</strong> and <strong>more engaging</strong>, helping <strong>course completion rates jump by 20%</strong> and keeping learners <strong>more motivated</strong> throughout.<br/><br/><strong>Moving the course online made a real difference,</strong> it gave <strong>more people access</strong> to applied research, <strong>saved time</strong> and <strong>money</strong>, and created a <strong>flexible, scalable way</strong> for learners to get started with research confidently.<br/><br/>Here&rsquo;s a look at what I designed for <a href=\"https://ideaworks.thinkific.com/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#990033;font-weight:600;\">Applied Research 101</a>. Stay tuned for more!",
+          "I redesigned <a href=\"https://ideaworks.thinkific.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Applied Research 101</a> with <strong>visuals</strong> and <strong>interactive elements</strong> tailored to <strong>students, faculty,</strong> and <strong>high school learners</strong>. Using <strong>HTML, CSS,</strong> and <strong>H5P in Thinkific</strong>, I transformed the course into an <strong>engaging, easy-to-navigate learning experience</strong> that makes <strong>complex research concepts clear</strong> and <strong>approachable</strong>. I worked closely with the <a href=\"https://ideaworks.mohawkcollege.ca/research-centre/centre-for-emerging-research-initiatives-ceri/\" target=\"_blank\" rel=\"noopener noreferrer\">CERI team</a> to understand <strong>applied research</strong> and how they wanted the <strong>course delivered</strong>, ensuring the <strong>design aligned with their goals</strong>.<br/><br/>I made sure the course met <strong>AODA accessibility standards</strong> so everyone could <strong>participate fully</strong>. The redesign made <strong>learning easier</strong> and <strong>more engaging</strong>, helping <strong>course completion rates jump by 20%</strong> and keeping learners <strong>more motivated</strong> throughout.<br/><br/><strong>Moving the course online made a real difference,</strong> it gave <strong>more people access</strong> to applied research, <strong>saved time</strong> and <strong>money</strong>, and created a <strong>flexible, scalable way</strong> for learners to get started with research confidently.<br/><br/>Here&rsquo;s a look at what I designed for <a href=\"https://ideaworks.thinkific.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Applied Research 101</a>. Stay tuned for more!",
       },
       {
         type: "media-stack",
@@ -113,8 +113,16 @@ export const projects: ProjectMeta[] = [
             alt: "Research readiness heatmap worksheet",
           },
           {
-            src: "/media/ar101/booth.png",
+            src: "/media/ar101/booth.mp4",
             alt: "Mohawk IDEAWORKS booth at CiCan with materials, robot display, and research readiness board",
+          },
+          {
+            src: "/media/ar101/booth-team.jpg",
+            alt: "Mohawk IDEAWORKS team at the CiCan booth with Applied Research 101 materials",
+          },
+          {
+            src: "/media/ar101/foundations-banner.png",
+            alt: "Applied Research Foundations course banner with lab photography and icon system",
           },
         ],
       },
@@ -239,13 +247,73 @@ export const projects: ProjectMeta[] = [
     title: "Vot Coffee",
     subtitle: "Designed the brand identity for Vot Coffee brand",
     label: "Freelance 2023",
-    heroImage: "/media/vot-coffee-hero-final.webp",
+    heroImage: "/media/vot-coffee-hero-final.jpg",
     role: ["Brand Identity Designer"],
     team: "Solo project",
     timeline: "6 months",
     tools: ["Figma", "Illustrator", "Photoshop", "InDesign"],
     overview:
       "Vot coffee is a new brand coffee in Canada. This coffee business specialises in Vietnamese coffee beans and \"tra da,\" the national beverage of Vietnam. Made with high-quality ingredients gathered from Vietnamese farmers and traditional techniques. Vot's unique ideology is based on their desire to merge heritage with modernity.",
+    sections: [],
+  },
+  {
+    slug: "waterloo-biofilter",
+    title: "Waterloo Biofilter",
+    subtitle: "Brand identity and design system for a Canadian wastewater treatment company.",
+    label: "Brand Identity 2026",
+    heroImage: "/media/waterloo-biofilter/hero.jpg",
+    role: ["Brand Identity Designer", "Visual Designer"],
+    team: "Solo project",
+    timeline: "2026",
+    platform: "Brand & Print",
+    tools: ["Illustrator", "Photoshop", "InDesign", "Figma"],
+    overview:
+      "I developed the brand identity and design system for Waterloo Biofilter, a Canadian wastewater treatment company. The work spans logo application, brand guidelines, print collateral, and product-facing materials that communicate reliability, clarity, and environmental care.",
+    sections: [],
+  },
+  {
+    slug: "chh-annual-report",
+    title: "CHH Annual Report",
+    subtitle: "Editorial design for CityHousing Hamilton’s 2024 Annual Report.",
+    label: "Editorial Design 2024",
+    heroImage: "/media/chh-annual-report/hero.jpg",
+    role: ["Editorial Designer", "Visual Designer"],
+    team: "Collaborative project",
+    timeline: "2024–2025",
+    platform: "Print & Digital",
+    tools: ["InDesign", "Illustrator", "Photoshop", "Figma"],
+    overview:
+      "The 2024 CityHousing Hamilton annual report aimed to raise awareness of the organization’s mission and show how it supports affordable housing and strengthens communities across Hamilton. We wanted to go beyond statistics and achievements by sharing real tenant stories, highlighting key initiatives, and demonstrating the measurable impact of CityHousing’s work. Through clear storytelling and meaningful visuals, the report communicates the organization’s progress, celebrates the people behind its work, and helps readers understand the difference it makes in the community.",
+    sections: [],
+  },
+  {
+    slug: "icon-film-magazine",
+    title: "ICON – Film Magazine",
+    subtitle: "Editorial magazine design exploring cinema culture and film storytelling.",
+    label: "Editorial Design",
+    heroImage: "/media/icon-film-magazine/hero.jpg",
+    role: ["Editorial Designer", "Layout Designer"],
+    team: "Solo project",
+    timeline: "2022",
+    platform: "Print",
+    tools: ["InDesign", "Photoshop", "Illustrator"],
+    overview:
+      "ICON is a film magazine that highlights outstanding movies, iconic actors and actresses, and beloved cartoons. It celebrates the creativity and cultural impact of the entertainment industry through engaging editorial design and compelling visual storytelling.",
+    sections: [],
+  },
+  {
+    slug: "classic-anime-magazine",
+    title: "Classic Anime Magazine",
+    subtitle: "Editorial magazine design celebrating iconic anime storytelling.",
+    label: "Editorial Design",
+    heroImage: "/media/classic-anime-magazine/hero.jpg",
+    role: ["Editorial Designer", "Layout Designer"],
+    team: "Solo project",
+    timeline: "2024",
+    platform: "Print",
+    tools: ["InDesign", "Photoshop", "Illustrator"],
+    overview:
+      "This project celebrates the golden age of anime, a time when anime culture began to flourish around the world. It explores the origins of Japanese animation, showcases iconic artwork, and highlights the unforgettable stories and legendary creators whose work inspired generations of fans and helped shape the anime industry we know today.",
     sections: [],
   },
   {
@@ -370,7 +438,43 @@ export const eventProjects = [
     subtitle: "Vietnamese coffee brand identity merging heritage with modernity.",
     label: "2023",
     labelPrefix: "Freelance",
-    image: "/media/vot-coffee-box-bag-mockup.png",
+    image: "/media/vot-coffee-hero-final.jpg",
+    darkCard: false,
+  },
+  {
+    slug: "waterloo-biofilter",
+    title: "Waterloo Biofilter",
+    subtitle: "Brand identity and design system for a Canadian wastewater treatment company.",
+    label: "2026",
+    labelPrefix: "Brand",
+    image: "/media/waterloo-biofilter/hero-card.jpg",
+    darkCard: false,
+  },
+  {
+    slug: "chh-annual-report",
+    title: "CHH Annual Report",
+    subtitle: "Editorial design for CityHousing Hamilton’s 2024 Annual Report.",
+    label: "2024",
+    labelPrefix: "Editorial",
+    image: "/media/chh-annual-report/hero-card.jpg",
+    darkCard: false,
+  },
+  {
+    slug: "icon-film-magazine",
+    title: "ICON – Film Magazine",
+    subtitle: "Editorial magazine design exploring cinema culture and film storytelling.",
+    label: "2022",
+    labelPrefix: "Editorial",
+    image: "/media/icon-film-magazine/hero-card.jpg",
+    darkCard: true,
+  },
+  {
+    slug: "classic-anime-magazine",
+    title: "Classic Anime Magazine",
+    subtitle: "Editorial magazine design celebrating iconic anime storytelling.",
+    label: "2024",
+    labelPrefix: "Editorial",
+    image: "/media/classic-anime-magazine/hero-card.jpg",
     darkCard: false,
   },
   {

@@ -7,11 +7,10 @@ export function WorkStandardHero({ project }: { project: ProjectMeta }) {
   const isCashpay = slug === "cashpay";
   const isTrackguard = slug === "trackguard";
   const isAppliedResearch101 = slug === "applied-research-101";
-  const isSweetSunset = slug === "sweet-sunset";
 
   const sectionPad = isCashpay
     ? "pt-28 pb-10 sm:pb-14"
-    : isTrackguard || isSweetSunset
+    : isTrackguard
       ? "pt-32 pb-10 sm:pb-14"
       : "pt-32 pb-0";
 
@@ -23,13 +22,13 @@ export function WorkStandardHero({ project }: { project: ProjectMeta }) {
       <div className="mx-auto max-w-[980px] px-6">
         <div
           className={`flex flex-col items-center text-center ${
-            isCashpay ? "mb-8 gap-6 pt-4 sm:mb-10" : isSweetSunset ? "mb-12 gap-10 pt-8" : "mb-12 gap-8 pt-8"
+            isCashpay ? "mb-8 gap-6 pt-4 sm:mb-10" : "mb-12 gap-8 pt-8"
           }`}
         >
           <div
             className="flex items-center gap-2 rounded-full border px-[17px] py-[7px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)]"
             style={{
-              background: isCashpay || isSweetSunset ? "var(--pill-badge-bg)" : "var(--bg-surface)",
+              background: isCashpay ? "var(--pill-badge-bg)" : "var(--bg-surface)",
               borderColor: "var(--border-nav)",
             }}
           >
@@ -42,10 +41,10 @@ export function WorkStandardHero({ project }: { project: ProjectMeta }) {
             </span>
           </div>
 
-          <div className={`${isCashpay || isSweetSunset ? "flex flex-col gap-2" : "flex flex-col gap-3"}`}>
+          <div className={`${isCashpay ? "flex flex-col gap-2" : "flex flex-col gap-3"}`}>
             <h1
               className={`${
-                isCashpay || isSweetSunset
+                isCashpay
                   ? "text-[40px] font-bold leading-[1.1] tracking-[-1.8px] sm:text-[54px]"
                   : "text-[40px] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[54px]"
               }`}
@@ -54,7 +53,7 @@ export function WorkStandardHero({ project }: { project: ProjectMeta }) {
               {project.title}
             </h1>
             <p
-              className={`${isCashpay || isSweetSunset ? "text-[18px] leading-[32px]" : "text-[18px] leading-[1.7]"}`}
+              className={`${isCashpay ? "text-[18px] leading-[32px]" : "text-[18px] leading-[1.7]"}`}
               style={{ color: "var(--text-secondary)" }}
             >
               {project.subtitle}
@@ -93,17 +92,6 @@ export function WorkStandardHero({ project }: { project: ProjectMeta }) {
                 preload="metadata"
               />
             </div>
-          ) : project.heroImage && isSweetSunset ? (
-            <div className="relative h-[min(420px,58vw)] w-full overflow-hidden sm:h-[470px]">
-              <Image
-                src={project.heroImage}
-                alt={`${project.title} — brand packaging and identity mockups`}
-                fill
-                className="object-cover object-center"
-                priority
-                sizes="(max-width: 1024px) 100vw, 980px"
-              />
-            </div>
           ) : project.heroImage && isAppliedResearch101 ? (
             <div className="flex w-full justify-center px-5 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12">
               <Image
@@ -139,12 +127,10 @@ export function WorkStandardHero({ project }: { project: ProjectMeta }) {
           className={`${
             isCashpay
               ? "flex justify-center gap-8 pb-2 pt-6 sm:gap-14 sm:pb-3 sm:pt-8"
-              : isSweetSunset
-                ? "flex flex-wrap justify-center gap-10 pb-3 pt-10 sm:gap-12 sm:pb-4 lg:gap-16 xl:gap-[80px]"
-                : "flex flex-wrap justify-center gap-12 pb-3 pt-10 sm:pb-4"
+              : "flex flex-wrap justify-center gap-12 pb-3 pt-10 sm:pb-4"
           }`}
         >
-          <div className={`flex flex-col ${isSweetSunset ? "gap-[7px]" : "gap-2"}`}>
+          <div className="flex flex-col gap-2">
             <p className="text-[12px] font-bold uppercase tracking-[2px]" style={{ color: "var(--text-primary)" }}>
               Role
             </p>
@@ -155,7 +141,7 @@ export function WorkStandardHero({ project }: { project: ProjectMeta }) {
             ))}
           </div>
 
-          <div className={`flex flex-col ${isSweetSunset ? "gap-[7px]" : "gap-2"}`}>
+          <div className="flex flex-col gap-2">
             <p className="text-[12px] font-bold uppercase tracking-[2px]" style={{ color: "var(--text-primary)" }}>
               Team
             </p>
@@ -164,7 +150,7 @@ export function WorkStandardHero({ project }: { project: ProjectMeta }) {
             </p>
           </div>
 
-          <div className={`flex flex-col ${isSweetSunset ? "gap-[7px]" : "gap-2"}`}>
+          <div className="flex flex-col gap-2">
             <p className="text-[12px] font-bold uppercase tracking-[2px]" style={{ color: "var(--text-primary)" }}>
               Timeline
             </p>
@@ -173,7 +159,7 @@ export function WorkStandardHero({ project }: { project: ProjectMeta }) {
             </p>
           </div>
 
-          <div className={`flex flex-col ${isSweetSunset ? "gap-[7px]" : "gap-2"}`}>
+          <div className="flex flex-col gap-2">
             <p className="text-[12px] font-bold uppercase tracking-[2px]" style={{ color: "var(--text-primary)" }}>
               Tools
             </p>

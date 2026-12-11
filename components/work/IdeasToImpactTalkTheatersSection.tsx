@@ -46,13 +46,13 @@ export function IdeasToImpactTalkTheatersSection() {
               />
             </div>
             <div
-              className={`relative aspect-[436/250] w-full overflow-hidden rounded-[32px] border border-[var(--border-subtle)] ${cardShadow}`}
+              className={`relative aspect-[436/250] w-full overflow-hidden rounded-[32px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] ${cardShadow}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                alt="Modern auditorium with presentation on screen"
+                alt="Ideas to Impact 2026 branding typography"
                 src={THEATER_B_SRC}
-                className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[32px] object-cover select-none"
+                className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[32px] object-contain object-center select-none"
                 draggable={false}
               />
             </div>

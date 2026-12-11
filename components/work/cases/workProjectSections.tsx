@@ -5,7 +5,7 @@ import { CashpayDataCollectionAndSurvey } from "@/components/work/CashpayDataCol
 import { CashpayUserPersonasSection } from "@/components/work/CashpayUserPersonasSection";
 import { CashpayUsabilityFeedbackSection } from "@/components/work/CashpayUsabilityFeedbackSection";
 import { CashpayFeedbackFixesSection } from "@/components/work/CashpayFeedbackFixesSection";
-import { cashpayInsetX } from "@/lib/cashpaySpacing";
+import { cashpayFullBleed, cashpayInsetX } from "@/lib/cashpaySpacing";
 import { cashpayIcon } from "@/lib/cashpayIcons";
 import type { ProjectMeta } from "@/lib/projects";
 
@@ -152,7 +152,9 @@ export function WorkProjectSections({ project }: { project: ProjectMeta }) {
                     )}
                   {isCashpay && section.heading === "Problem Statement" ? (
                     <div className="mx-auto w-full max-w-[980px]">
-                      <div className="relative left-1/2 right-1/2 mb-10 w-screen -translate-x-1/2 overflow-hidden border-y border-[var(--border-default)] bg-[var(--bg-surface)]">
+                      <div
+                        className={`${cashpayFullBleed} mb-10 overflow-hidden border-y border-[var(--border-default)] bg-[var(--bg-surface)]`}
+                      >
                         <Image
                           src={CASHPAY_PROCESS_PREVIEW}
                           alt="CashPay process preview"

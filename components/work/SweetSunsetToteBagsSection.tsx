@@ -1,28 +1,26 @@
-/** Figma 366:25150 — three tote bags hero art */
-const TOTE_BAGS_IMAGE_SRC =
-  "/media/image/sweet%20sunset/Untitled%20design%20%281%29.png";
+/** Animated tote bags lineup. */
+const TOTE_BAGS_IMAGE_SRC = "/media/sweet-sunset/tote-bags.gif";
+
+/** Full-bleed across the main content column (not under the fixed sidebar). */
+const fullBleed =
+  "relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 lg:w-[calc(100vw-276px)] lg:max-w-[calc(100vw-276px)]";
 
 /**
- * Figma 366:25150 — white band, centered wide tote lineup, aspect 3095:1241.
+ * Full-bleed tote bags GIF — edge to edge, no side padding.
  */
 export function SweetSunsetToteBagsSection() {
   return (
     <section
-      className="flex flex-col items-center justify-center border-y border-[var(--border-default)] px-6 py-16 sm:px-12 sm:py-20 lg:px-12 lg:py-[160px]"
+      className={`${fullBleed} overflow-x-clip leading-none`}
       style={{ background: "#ffffff" }}
     >
-      <div
-        className="relative w-full max-w-[min(100%,1240px)] shrink-0 overflow-hidden"
-        style={{ aspectRatio: "3095 / 1241" }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          alt="Sweet Sunset canvas tote bags with mascot and Good Food Makes Good Mood graphics"
-          src={TOTE_BAGS_IMAGE_SRC}
-          className="pointer-events-none absolute inset-0 size-full max-w-none object-cover select-none"
-          draggable={false}
-        />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF */}
+      <img
+        alt="Sweet Sunset canvas tote bags with mascot and Good Food Makes Good Mood graphics"
+        src={TOTE_BAGS_IMAGE_SRC}
+        className="pointer-events-none block h-auto w-full max-w-none select-none align-top"
+        draggable={false}
+      />
     </section>
   );
 }

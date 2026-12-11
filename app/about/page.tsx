@@ -7,10 +7,18 @@ import { AboutPageHero } from "@/components/about/AboutPageHero";
 
 const experiences = [
   {
+    company: "Waterloo Biofilter Systems Inc",
+    logo: "/media/image/about%20logo/waterloo-biofilter.png",
+    role: "Marketing & Graphic Designer",
+    period: ["May, 2026 —", "Present"] as const,
+    description:
+      "Lead marketing and graphic design for a Canadian wastewater treatment company — brand systems, digital campaigns, product visuals, and go-to-market materials.",
+  },
+  {
     company: "Mohawk College IDEAWORKS",
     logo: "/media/image/about%20logo/Untitled%20design%20%281%29%201.png",
     role: "Web & Graphic Designer",
-    period: "November, 2024 — Present",
+    period: ["November, 2024 —", "May, 2026"] as const,
     description:
       "Turn complex research into clear presentations and interactive H5P modules. Apply AODA, QA testing, and AI-assisted concepting. Collaborate with Healthcare Robotics on assistive tech usability.",
   },
@@ -18,7 +26,7 @@ const experiences = [
     company: "Sunrise Creative",
     logo: "/media/image/about%20logo/image%201.png",
     role: "Graphic Designer ",
-    period: "January — April, 2025",
+    period: ["January, 2025 —", "April, 2025"] as const,
     description:
       "Developed branding, marketing graphics, and editorial layouts. Redesigned the company website on WordPress and produced materials for the SYS Global Marketing Grant.",
   },
@@ -26,7 +34,7 @@ const experiences = [
     company: "Websters Shape the Web Inc.",
     logo: "/media/image/about%20logo/Container.png",
     role: "UI/UX Designer",
-    period: "July — September, 2024",
+    period: ["July, 2024 —", "September, 2024"] as const,
     description:
       "Created wireframes and high-fidelity interfaces in Figma. Designed UI components and banners, then partnered with developers to deliver responsive digital products.",
   },
@@ -111,7 +119,7 @@ const aiTools = [
   },
 ];
 
-const sectionShell = "mx-auto w-full max-w-[1240px]";
+const sectionShell = "mx-auto w-full max-w-[1120px]";
 
 export default function AboutPage() {
   return (
@@ -123,7 +131,7 @@ export default function AboutPage() {
         <AboutBeyondTheScreenSection />
 
         {/* Journey / Experience — Figma 36:2929 */}
-        <section className="px-6 py-20 sm:py-24 lg:py-28">
+        <section className="px-8 py-20 sm:px-12 sm:py-24 lg:px-16 lg:py-28 xl:px-20">
           <div className={`${sectionShell} grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-16`}>
             <ScrollReveal className="lg:col-span-4">
               <header className="flex flex-col gap-4 lg:pt-1">
@@ -164,8 +172,9 @@ export default function AboutPage() {
                       </div>
                     </div>
 
-                    <span className="pt-1 text-[11px] font-bold leading-[16.5px] tracking-[1.1px] text-[var(--text-secondary)]">
-                      {exp.period}
+                    <span className="shrink-0 pt-1 text-right text-[11px] font-bold leading-[16.5px] tracking-[1.1px] text-[var(--text-secondary)]">
+                      <span className="block">{exp.period[0]}</span>
+                      <span className="block">{exp.period[1]}</span>
                     </span>
                   </article>
                 </ScrollReveal>
@@ -175,7 +184,7 @@ export default function AboutPage() {
         </section>
 
         {/* Skills & Toolkit — Figma 36:3225 */}
-        <section className="px-6 pb-24 pt-6 sm:pb-28 sm:pt-8 lg:pb-32">
+        <section className="px-8 pb-24 pt-6 sm:px-12 sm:pb-28 sm:pt-8 lg:px-16 lg:pb-32 xl:px-20">
           <ScrollReveal
             className={`${sectionShell} rounded-[32px] border border-[var(--border-default)] bg-[var(--pill-badge-bg)] px-6 pb-[96px] pt-[72px] sm:px-8 sm:pt-[88px] lg:px-10 lg:pb-[120px] lg:pt-[97px]`}
             variant="media"

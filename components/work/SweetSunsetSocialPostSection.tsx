@@ -3,24 +3,27 @@ import Image from "next/image";
 /** Local storefront / social post band under Sweet Sunset hero */
 const SOCIAL_POST_IMAGE_SRC = "/media/Social-Post-Section.webp";
 
+/** Full-bleed across the main content column (not under the fixed sidebar). */
+const fullBleed =
+  "relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 lg:w-[calc(100vw-276px)] lg:max-w-[calc(100vw-276px)]";
+
 /**
- * Full-bleed image band under the case study hero.
+ * Full-bleed image band under the case study hero — full image, no crop.
  */
 export function SweetSunsetSocialPostSection() {
   return (
     <section
-      className="relative left-1/2 right-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden border-y border-[var(--border-default)]"
+      className={`${fullBleed} overflow-x-clip border-y border-[var(--border-default)]`}
       style={{ background: "var(--bg-surface)" }}
     >
-      <div className="relative mx-auto w-full overflow-hidden" style={{ height: "clamp(260px, 52vw, 720px)" }}>
-        <Image
-          alt="Sweet Sunset storefront and signage on College Street, Toronto"
-          src={SOCIAL_POST_IMAGE_SRC}
-          fill
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-      </div>
+      <Image
+        alt="Sweet Sunset storefront and signage on College Street, Toronto"
+        src={SOCIAL_POST_IMAGE_SRC}
+        width={1280}
+        height={706}
+        className="block h-auto w-full object-contain object-center"
+        sizes="(min-width: 1024px) calc(100vw - 276px), 100vw"
+      />
     </section>
   );
 }

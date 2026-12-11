@@ -1,5 +1,11 @@
 import Image from "next/image";
-import { cashpayBlockGap, cashpayBlockGapL, cashpayCardPad, cashpayInsetX } from "@/lib/cashpaySpacing";
+import {
+  cashpayBlockGap,
+  cashpayBlockGapL,
+  cashpayCardPad,
+  cashpayFullBleed,
+  cashpayInsetX,
+} from "@/lib/cashpaySpacing";
 
 const imgFinancialAnxietyChart = "/media/image/cashpay%20image/Frame%2031%20%281%29%202.png";
 const imgWishTheyKnewMore = "/media/image/cashpay%20image/Frame%2031%20%281%29%203.png";
@@ -12,7 +18,7 @@ export function CashpayDataCollectionAndSurvey() {
     <>
       {/* Data Collection — page-toned band, two charts side by side */}
       <div
-        className="relative left-1/2 right-1/2 w-screen -translate-x-1/2 py-12 text-[var(--text-primary)] lg:py-14"
+        className={`${cashpayFullBleed} overflow-x-clip py-12 text-[var(--text-primary)] lg:py-14`}
         style={{ background: "var(--bg-page)" }}
       >
         <div className={`mx-auto flex w-full max-w-[1080px] flex-col ${cashpayBlockGapL} ${cashpayInsetX}`}>
@@ -47,7 +53,7 @@ export function CashpayDataCollectionAndSurvey() {
 
       {/* Survey Results — surface */}
       <div
-        className="relative left-1/2 right-1/2 w-screen -translate-x-1/2 pb-12 pt-12 text-[var(--text-primary)] sm:pb-14 lg:pb-16 lg:pt-14"
+        className={`${cashpayFullBleed} overflow-x-clip pb-12 pt-12 text-[var(--text-primary)] sm:pb-14 lg:pb-16 lg:pt-14`}
         style={{ background: "var(--bg-surface)" }}
       >
         <div className={`mx-auto flex w-full max-w-[1080px] flex-col ${cashpayBlockGapL} ${cashpayInsetX}`}>

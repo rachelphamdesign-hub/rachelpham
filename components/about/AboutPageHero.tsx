@@ -13,13 +13,13 @@ export function AboutPageHero() {
 
   return (
     <section
-      className="border-b px-6 pb-20 pt-[120px] sm:pb-24 sm:pt-[128px] lg:pb-28 lg:pt-[136px]"
+      className="border-b px-8 pb-20 pt-[120px] sm:px-12 sm:pb-24 sm:pt-[128px] lg:px-16 lg:pb-28 lg:pt-[136px] xl:px-20"
       style={{
         background: "var(--bg-page)",
         borderColor: "var(--border-default)",
       }}
     >
-      <div className="mx-auto grid w-full max-w-[1240px] grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(280px,420px)_minmax(0,1fr)] lg:items-stretch lg:gap-14 xl:grid-cols-[minmax(300px,460px)_minmax(0,1fr)] xl:gap-16">
+      <div className="mx-auto grid w-full max-w-[1120px] grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(280px,400px)_minmax(0,1fr)] lg:items-stretch lg:gap-14 xl:grid-cols-[minmax(300px,440px)_minmax(0,1fr)] xl:gap-16">
         {/* Left — Figma 443:1562 */}
         <ScrollReveal className="order-1" variant="media">
           <div className="flex min-h-[420px] w-full min-w-0 flex-col self-stretch sm:min-h-[460px] lg:min-h-[520px]">
@@ -51,16 +51,25 @@ export function AboutPageHero() {
             </p>
 
             <p className="text-[15px] font-normal leading-[1.65] tracking-[-0.01em] text-[var(--text-primary)] sm:text-[16px]">
-              I currently work as a Web &amp; Graphic Designer with the Business Development and Project Support Team at the{" "}
+              I currently work as a Marketing &amp; Graphic Designer at{" "}
+              <a
+                className={linkClass}
+                href="https://www.waterloo-biofilter.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Waterloo Biofilter Systems Inc
+              </a>
+              . Previously, I was a Web &amp; Graphic Designer with the Business Development and Project Support Team at the{" "}
               <a
                 className={linkClass}
                 href="https://ideaworks.mohawkcollege.ca/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Applied Research Centre at Mohawk College.
-              </a>{" "}
-              Previously, I interned as both a graphic designer and UI/UX designer at{" "}
+                Applied Research Centre at Mohawk College
+              </a>
+              , and interned as both a graphic designer and UI/UX designer at{" "}
               <a
                 className={linkClass}
                 href="https://sunrisecreative.ca/"

@@ -1,28 +1,26 @@
-/** Figma 357:25139 — business card mockup (wide art + soft shadow) */
-const BUSINESS_CARDS_IMAGE_SRC =
-  "/media/image/sweet%20sunset/Untitled%20design%20%282%29.png";
+/** Animated business card mockup (front + back). */
+const BUSINESS_CARDS_IMAGE_SRC = "/media/sweet-sunset/business-cards.gif";
+
+/** Full-bleed across the main content column (not under the fixed sidebar). */
+const fullBleed =
+  "relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 lg:w-[calc(100vw-276px)] lg:max-w-[calc(100vw-276px)]";
 
 /**
- * Figma 357:25139 — white band, centered wide mockup, aspect 3095:1241, drop shadow + backdrop blur on image.
+ * Full-bleed business cards GIF — edge to edge, no side padding.
  */
 export function SweetSunsetBusinessCardsSection() {
   return (
     <section
-      className="flex flex-col items-center justify-center border-y border-[var(--border-default)] px-6 py-16 sm:px-12 sm:py-20 lg:px-12 lg:py-[160px]"
-      style={{ background: "#ffffff" }}
+      className={`${fullBleed} overflow-x-clip border-y border-[var(--border-default)]`}
+      style={{ background: "#fff8ec" }}
     >
-      <div
-        className="relative w-full max-w-[min(100%,1240px)] shrink-0 overflow-hidden shadow-[0px_20px_50px_0px_rgba(0,0,0,0.04)]"
-        style={{ aspectRatio: "3095 / 1241" }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element -- Figma blur + cover */}
-        <img
-          alt="Sweet Sunset business cards — front and back with logo and contact details"
-          src={BUSINESS_CARDS_IMAGE_SRC}
-          className="pointer-events-none absolute inset-0 size-full max-w-none object-cover backdrop-blur-[15px] select-none"
-          draggable={false}
-        />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- animated GIF */}
+      <img
+        alt="Sweet Sunset business cards — animated front and back with logo and contact details"
+        src={BUSINESS_CARDS_IMAGE_SRC}
+        className="pointer-events-none block h-auto w-full max-w-none select-none object-contain"
+        draggable={false}
+      />
     </section>
   );
 }

@@ -1,7 +1,7 @@
 import type { ProjectMeta } from "@/lib/projects";
-import { WorkStandardHero } from "@/components/work/cases/workStandardHero";
 import { WorkProjectSections } from "@/components/work/cases/workProjectSections";
 import { WorkBackToWork } from "@/components/work/cases/workBackToWork";
+import { SweetSunsetRefinedHero } from "@/components/work/SweetSunsetRefinedHero";
 import { SweetSunsetSocialPostSection } from "@/components/work/SweetSunsetSocialPostSection";
 import { SweetSunsetOverviewGoalSection } from "@/components/work/SweetSunsetOverviewGoalSection";
 import { SweetSunsetApronBrandSection } from "@/components/work/SweetSunsetApronBrandSection";
@@ -20,7 +20,7 @@ import { SweetSunsetTikTokCardsSection } from "@/components/work/SweetSunsetTikT
 export default function SweetSunsetCaseStudy({ project }: { project: ProjectMeta }) {
   return (
     <>
-      <WorkStandardHero project={project} />
+      <SweetSunsetRefinedHero project={project} />
       <SweetSunsetSocialPostSection />
       <SweetSunsetOverviewGoalSection />
       <SweetSunsetApronBrandSection />

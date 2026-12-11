@@ -1,5 +1,9 @@
 import { VOT_COFFEE_BOX_BAG_MOCKUP, VOT_COFFEE_FULL_BLEEDS } from "@/lib/votCoffeeMedia";
 
+/** Full-bleed across the main content column (not under the fixed sidebar). */
+const fullBleed =
+  "relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 lg:w-[calc(100vw-276px)] lg:max-w-[calc(100vw-276px)]";
+
 function FullBleedStrip({
   node,
   src,
@@ -12,13 +16,13 @@ function FullBleedStrip({
   return (
     <section
       data-figma-node={node}
-      className="relative left-1/2 right-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden bg-[var(--bg-surface)]"
+      className={`${fullBleed} overflow-x-clip bg-[var(--bg-surface)]`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         alt={alt}
         src={src}
-        className="pointer-events-none block h-auto w-full max-w-none select-none"
+        className="pointer-events-none block h-auto w-full max-w-none select-none object-contain"
         draggable={false}
       />
     </section>

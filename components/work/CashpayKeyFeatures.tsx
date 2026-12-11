@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { cashpayBlockGapL, cashpayInsetX, cashpayTitleToBody } from "@/lib/cashpaySpacing";
+import { cashpayBlockGapL, cashpayFullBleed, cashpayInsetX, cashpayTitleToBody } from "@/lib/cashpaySpacing";
 
 type FeatureItem = {
   title: string;
