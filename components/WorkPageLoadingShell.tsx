@@ -17,65 +17,80 @@ export function WorkPageLoadingShell({ title: titleProp, subtitle: subtitleProp 
   const slug = typeof raw === "string" ? raw : Array.isArray(raw) ? raw[0] : undefined;
   const project = slug ? getProject(slug) : undefined;
   const title = titleProp ?? project?.title ?? "Work";
-  const subtitle = subtitleProp ?? project?.subtitle ?? "Loading case study...";
+  const isCaseStudy = !titleProp;
 
   return (
     <>
       <Header />
-      <main className="pt-32" style={{ background: "var(--bg-page)" }} aria-busy="true" aria-live="polite">
-        <section className="px-6 pb-14">
-          <div className="mx-auto w-full max-w-[980px]">
-            <div className="flex flex-col items-center gap-8 text-center">
-              <div
-                className="inline-flex items-center gap-2 rounded-full border px-[17px] py-[7px] shadow-[var(--nav-shadow)]"
-                style={{
-                  background: "var(--pill-badge-bg)",
-                  borderColor: "var(--border-nav)",
-                }}
-              >
-                <span className="size-2 rounded-full" style={{ background: "var(--accent-action)" }} aria-hidden />
-                <span
-                  className="text-[12px] font-bold uppercase tracking-[1.2px]"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  Loading
-                </span>
-              </div>
+      <main
+        className={isCaseStudy ? "relative overflow-x-clip pt-0" : "pt-28 sm:pt-32"}
+        style={{ background: "var(--bg-page)" }}
+        aria-busy="true"
+        aria-live="polite"
+      >
+        {isCaseStudy ? (
+          <section className="overflow-x-clip bg-[var(--bg-surface)] pt-16 lg:pt-0">
+            {/* Full-bleed hero placeholder — matches new case-study heroes */}
+            <div className="relative aspect-[2.15/1] w-full animate-pulse bg-[var(--bg-page)]" />
 
-              <div className="space-y-3">
-                <h1
-                  className="text-[40px] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[54px]"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {title}
-                </h1>
-                <p className="text-[18px] leading-[1.6]" style={{ color: "var(--text-secondary)" }}>
-                  {subtitle}
-                </p>
+            <div className="mx-auto w-full max-w-[1180px] px-8 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+              <div
+                className="h-9 w-[min(100%,28rem)] animate-pulse rounded-md sm:h-11"
+                style={{ background: "var(--pill-badge-bg)" }}
+                aria-hidden
+              />
+              <span className="sr-only">{title}</span>
+
+              <div className="mt-14 grid gap-12 md:grid-cols-[200px_180px_minmax(0,1fr)] md:gap-x-10 lg:mt-16 lg:gap-x-16">
+                <div className="space-y-8">
+                  <div className="space-y-2">
+                    <div className="h-4 w-12 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                    <div className="h-4 w-28 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                    <div className="h-4 w-24 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="h-4 w-12 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                    <div className="h-4 w-36 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                  </div>
+                </div>
+                <div className="space-y-8">
+                  <div className="space-y-2">
+                    <div className="h-4 w-16 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                    <div className="h-4 w-20 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="h-4 w-12 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                    <div className="h-4 w-24 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="h-4 w-28 animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                  <div className="h-4 w-full animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                  <div className="h-4 w-[92%] animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                  <div className="h-4 w-[85%] animate-pulse rounded" style={{ background: "var(--pill-badge-bg)" }} />
+                </div>
               </div>
             </div>
-
-            <div className="mt-10 block w-full">
+          </section>
+        ) : (
+          <section className="px-8 pb-20 sm:px-12 lg:px-16">
+            <div className="mx-auto w-full max-w-[1120px]">
               <div
-                className="h-[min(47vw,460px)] w-full animate-pulse rounded-[56px]"
-                style={{
-                  background: "var(--bg-surface)",
-                  boxShadow: "var(--shadow-hero-media)",
-                }}
+                className="h-10 w-[min(100%,20rem)] animate-pulse rounded-md"
+                style={{ background: "var(--pill-badge-bg)" }}
+                aria-hidden
+              />
+              <span className="sr-only">
+                {title}
+                {subtitleProp ? ` — ${subtitleProp}` : ""}
+              </span>
+              <div
+                className="mt-8 h-[min(50vw,360px)] w-full animate-pulse rounded-2xl"
+                style={{ background: "var(--bg-surface)" }}
               />
             </div>
-
-            <div className="mx-auto mt-10 grid max-w-[860px] grid-cols-2 gap-4 sm:grid-cols-4">
-              {Array.from({ length: 4 }).map((_, index) => (
-                <div
-                  key={index}
-                  className="h-16 animate-pulse rounded-2xl"
-                  style={{ background: "var(--pill-badge-bg)" }}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
       </main>
       <Footer />
     </>

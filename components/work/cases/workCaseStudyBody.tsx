@@ -1,33 +1,19 @@
-import dynamic from "next/dynamic";
 import type { ProjectMeta } from "@/lib/projects";
-
-const DefaultDataCaseStudy = dynamic(() => import("@/components/work/cases/defaultDataCaseStudy"));
-const SocialRobotsCaseStudy = dynamic(() => import("@/components/work/cases/socialRobotsCaseStudy"));
-const CashpayCaseStudy = dynamic(() => import("@/components/work/cases/cashpayCaseStudy"));
-const AppliedResearch101CaseStudy = dynamic(
-  () => import("@/components/work/cases/appliedResearch101CaseStudy"),
-);
-const TrackguardCaseStudy = dynamic(() => import("@/components/work/cases/trackguardCaseStudy"));
-const SweetSunsetCaseStudy = dynamic(() => import("@/components/work/cases/sweetSunsetCaseStudy"));
-const IdeasToImpactCaseStudy = dynamic(() => import("@/components/work/cases/ideasToImpactCaseStudy"));
-const FhirNorthCaseStudy = dynamic(() => import("@/components/work/cases/fhirNorthCaseStudy"));
-const ResearchInfosourceCaseStudy = dynamic(
-  () => import("@/components/work/cases/researchInfosourceCaseStudy"),
-);
-const Learning2GetherCaseStudy = dynamic(() => import("@/components/work/cases/learning2GetherCaseStudy"));
-const VotCoffeeCaseStudy = dynamic(() => import("@/components/work/cases/votCoffeeCaseStudy"));
-const WaterlooBiofilterCaseStudy = dynamic(
-  () => import("@/components/work/cases/waterlooBiofilterCaseStudy"),
-);
-const ChhAnnualReportCaseStudy = dynamic(
-  () => import("@/components/work/cases/chhAnnualReportCaseStudy"),
-);
-const ClassicAnimeMagazineCaseStudy = dynamic(
-  () => import("@/components/work/cases/classicAnimeMagazineCaseStudy"),
-);
-const IconFilmMagazineCaseStudy = dynamic(
-  () => import("@/components/work/cases/iconFilmMagazineCaseStudy"),
-);
+import DefaultDataCaseStudy from "@/components/work/cases/defaultDataCaseStudy";
+import SocialRobotsCaseStudy from "@/components/work/cases/socialRobotsCaseStudy";
+import CashpayCaseStudy from "@/components/work/cases/cashpayCaseStudy";
+import AppliedResearch101CaseStudy from "@/components/work/cases/appliedResearch101CaseStudy";
+import TrackguardCaseStudy from "@/components/work/cases/trackguardCaseStudy";
+import SweetSunsetCaseStudy from "@/components/work/cases/sweetSunsetCaseStudy";
+import IdeasToImpactCaseStudy from "@/components/work/cases/ideasToImpactCaseStudy";
+import FhirNorthCaseStudy from "@/components/work/cases/fhirNorthCaseStudy";
+import ResearchInfosourceCaseStudy from "@/components/work/cases/researchInfosourceCaseStudy";
+import Learning2GetherCaseStudy from "@/components/work/cases/learning2GetherCaseStudy";
+import VotCoffeeCaseStudy from "@/components/work/cases/votCoffeeCaseStudy";
+import WaterlooBiofilterCaseStudy from "@/components/work/cases/waterlooBiofilterCaseStudy";
+import ChhAnnualReportCaseStudy from "@/components/work/cases/chhAnnualReportCaseStudy";
+import ClassicAnimeMagazineCaseStudy from "@/components/work/cases/classicAnimeMagazineCaseStudy";
+import IconFilmMagazineCaseStudy from "@/components/work/cases/iconFilmMagazineCaseStudy";
 
 export function WorkCaseStudyBody({ slug, project }: { slug: string; project: ProjectMeta }) {
   switch (slug) {
